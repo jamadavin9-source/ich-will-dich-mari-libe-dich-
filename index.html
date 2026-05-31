@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Marie ❤️</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial,sans-serif;
+  background:url('background.jpg') center center/cover no-repeat;
+}
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+}
+.content{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  color:white;
+}
+h1{
+  font-size:4rem;
+  animation:pulse 2s infinite;
+  text-shadow:0 0 20px rgba(255,255,255,.8);
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  animation:float 8s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-120px);opacity:0}
+}
+.spotify{
+  margin-top:20px;
+}
+</style>
+</head>
+<body>
+<div class="overlay"></div>
+<div class="content">
+<h1>Ich will dich zurück, Marie ❤️</h1>
+
+<div class="spotify">
+<iframe style="border-radius:12px"
+src="https://open.spotify.com/embed/track/4B21CJx18yqb6qjKQ3xQ1v"
+width="300" height="152" frameBorder="0"
+allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+</div>
+</div>
+
+<script>
+function createHeart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='❤️';
+ h.style.left=Math.random()*window.innerWidth+'px';
+ h.style.fontSize=(20+Math.random()*40)+'px';
+ h.style.animationDuration=(4+Math.random()*6)+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+}
+setInterval(createHeart,300);
+</script>
+</body>
+</html>
